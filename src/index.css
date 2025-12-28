@@ -1,9 +1,37 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   body {
-    @apply bg-background text-text-primary;
+    @apply bg-background text-text-primary font-body;
+    background-image:
+      repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(239, 131, 84, 0.03) 10px, rgba(239, 131, 84, 0.03) 20px),
+      repeating-linear-gradient(-45deg, transparent, transparent 10px, rgba(255, 209, 102, 0.03) 10px, rgba(255, 209, 102, 0.03) 20px);
+  }
+
+  * {
+    @apply border-gray-200;
+  }
+}
+
+@layer utilities {
+  .retro-shadow {
+    box-shadow: 4px 4px 0px rgba(45, 49, 66, 0.15);
+  }
+
+  .retro-shadow-lg {
+    box-shadow: 8px 8px 0px rgba(45, 49, 66, 0.15);
+  }
+
+  .retro-card {
+    @apply bg-white rounded-3xl p-6 retro-shadow border-2 border-text-primary/10;
+  }
+
+  .dotted-bg {
+    background-image: radial-gradient(circle, rgba(45, 49, 66, 0.1) 1px, transparent 1px);
+    background-size: 20px 20px;
   }
 }

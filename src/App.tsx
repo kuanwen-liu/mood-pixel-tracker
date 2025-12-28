@@ -19,7 +19,7 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-background py-8 px-4">
+    <div className="min-h-screen py-8 px-4">
       <div className="max-w-7xl mx-auto space-y-6">
         <Header year={year} onYearChange={setYear} />
         <MoodStats moodData={moodData} year={year} />

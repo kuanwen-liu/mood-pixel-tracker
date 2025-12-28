@@ -18,18 +18,25 @@ export const MonthGrid = ({ year, month, moodData, onDayClick }: MonthGridProps)
     onDayClick(dateKey);
   };
 
+  // Retro color for each month
+  const monthColors = [
+    'retro-yellow', 'retro-mint', 'retro-peach', 'retro-teal',
+    'retro-coral', 'retro-yellow', 'retro-mint', 'retro-peach',
+    'retro-teal', 'retro-coral', 'retro-yellow', 'retro-mint'
+  ];
+
   return (
-    <div className="bg-white rounded-lg p-3 sm:p-4 shadow-sm">
+    <div className={`bg-${monthColors[month]} rounded-3xl p-5 retro-shadow border-2 border-text-primary/10 hover:scale-105 transition-transform duration-300`}>
       {/* Month Label */}
-      <h3 className="text-sm sm:text-base font-semibold text-gray-900 mb-2 sm:mb-3">
+      <h3 className="text-base sm:text-lg font-display font-bold text-retro-orange mb-4 text-center">
         {getShortMonthName(month)}
       </h3>
 
       {/* Day Grid */}
-      <div className="grid grid-cols-7 gap-1">
+      <div className="grid grid-cols-7 gap-1.5">
         {/* Empty cells for offset */}
         {Array.from({ length: firstDayOfWeek }).map((_, index) => (
-          <div key={`empty-${index}`} className="w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10" />
+          <div key={`empty-${index}`} className="w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12" />
         ))}
 
         {/* Day cells */}

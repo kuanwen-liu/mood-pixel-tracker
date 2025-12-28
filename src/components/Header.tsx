@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight, Calendar } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Sun } from 'lucide-react';
 
 interface HeaderProps {
   year: number;
@@ -21,47 +21,54 @@ export const Header = ({ year, onYearChange }: HeaderProps) => {
   };
 
   return (
-    <header className="bg-white rounded-lg shadow-sm p-4 sm:p-6 mb-6">
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+    <header className="retro-card mb-8 animate-slide-up">
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
         {/* Title */}
-        <div className="flex items-center gap-3">
-          <Calendar className="w-6 h-6 sm:w-8 sm:h-8 text-blue-500" />
-          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900">
-            Mood Pixel Tracker
-          </h1>
+        <div className="flex items-center gap-4">
+          <div className="w-14 h-14 bg-retro-yellow rounded-full flex items-center justify-center retro-shadow">
+            <Sun className="w-7 h-7 text-retro-orange animate-bounce-slow" />
+          </div>
+          <div>
+            <h1 className="text-4xl sm:text-5xl font-display font-bold text-retro-orange">
+              Mood Pixel
+            </h1>
+            <p className="text-sm sm:text-base text-text-secondary font-medium">
+              Track Your Vibes ✨
+            </p>
+          </div>
         </div>
 
         {/* Year Navigation */}
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex items-center gap-3">
           <button
             onClick={handlePreviousYear}
-            className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+            className="w-12 h-12 bg-retro-teal hover:bg-retro-teal/80 rounded-2xl flex items-center justify-center retro-shadow transition-all hover:translate-x-[-2px] hover:translate-y-[-2px] active:translate-x-0 active:translate-y-0"
             aria-label="Previous year"
           >
-            <ChevronLeft className="w-5 h-5 text-gray-600" />
+            <ChevronLeft className="w-6 h-6 text-white" />
           </button>
 
-          <div className="flex items-center gap-2">
-            <span className="text-2xl sm:text-3xl font-bold text-gray-900 min-w-[100px] text-center">
+          <div className="flex flex-col items-center gap-2 min-w-[140px]">
+            <span className="text-5xl font-display font-bold text-retro-coral tabular-nums">
               {year}
             </span>
             {year !== currentYear && (
               <button
                 onClick={handleToday}
-                className="px-3 py-1 text-sm bg-blue-500 hover:bg-blue-600 text-white rounded-full transition-colors"
+                className="px-4 py-1.5 text-sm font-display font-semibold bg-retro-mustard hover:bg-retro-mustard/80 text-white rounded-full retro-shadow transition-all hover:translate-x-[-2px] hover:translate-y-[-2px]"
                 aria-label="Go to current year"
               >
-                Today
+                Today!
               </button>
             )}
           </div>
 
           <button
             onClick={handleNextYear}
-            className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+            className="w-12 h-12 bg-retro-teal hover:bg-retro-teal/80 rounded-2xl flex items-center justify-center retro-shadow transition-all hover:translate-x-[-2px] hover:translate-y-[-2px] active:translate-x-0 active:translate-y-0"
             aria-label="Next year"
           >
-            <ChevronRight className="w-5 h-5 text-gray-600" />
+            <ChevronRight className="w-6 h-6 text-white" />
           </button>
         </div>
       </div>
