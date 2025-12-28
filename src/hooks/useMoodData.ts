@@ -11,22 +11,22 @@ export const useMoodData = (year: number) => {
     setMoodData(data);
   }, [year]);
 
-  // Save data whenever it changes
-  useEffect(() => {
-    saveMoodData(year, moodData);
-  }, [year, moodData]);
-
   const setMood = (dateKey: string, mood: MoodType) => {
-    setMoodData((prev) => ({
-      ...prev,
-      [dateKey]: mood,
-    }));
+    setMoodData((prev) => {
+      const newData = {
+        ...prev,
+        [dateKey]: mood,
+      };
+      saveMoodData(year, newData);
+      return newData;
+    });
   };
 
   const removeMood = (dateKey: string) => {
     setMoodData((prev) => {
       const newData = { ...prev };
       delete newData[dateKey];
+      saveMoodData(year, newData);
       return newData;
     });
   };
